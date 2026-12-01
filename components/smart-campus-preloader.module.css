@@ -1,4 +1,5 @@
 .overlay {
+  --preloader-duration: 3s;
   --preloader-background: #f8fafc;
   --preloader-foreground: #0f172a;
   --preloader-card: #ffffff;
@@ -19,7 +20,11 @@
   visibility: visible;
   animation:
     appear 180ms ease-out both,
-    safetyVisibility 3s linear forwards;
+    safetyVisibility var(--preloader-duration) linear forwards;
+}
+
+.overlay[data-duration="2000"] {
+  --preloader-duration: 2s;
 }
 
 html[data-preloader-theme="dark"] .overlay {
@@ -77,7 +82,7 @@ html[data-preloader-theme="light"] .overlay {
   stroke-dasharray: 289;
   stroke-dashoffset: 289;
   stroke-linecap: round;
-  animation: progress 3s linear forwards;
+  animation: progress var(--preloader-duration) linear forwards;
 }
 
 .logoContainer {
@@ -146,7 +151,7 @@ html[data-preloader-theme="light"] .overlay {
   }
 
   .overlay {
-    animation-duration: 80ms, 3s;
+    animation-duration: 80ms, var(--preloader-duration);
     transition-duration: 80ms, 0s;
   }
 }

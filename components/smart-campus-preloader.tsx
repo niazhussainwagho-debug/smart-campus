@@ -6,8 +6,8 @@ import { CampusLogoMark } from "@/components/campus-logo-mark";
 import { getPreloaderContextLabel } from "@/lib/preloader-context";
 import styles from "./smart-campus-preloader.module.css";
 
-const DISPLAY_DURATION_MS = 3_000;
-const SAFETY_DISMISS_MS = 3_000;
+const INITIAL_LOAD_DURATION_MS = 3_000;
+const ROUTE_TRANSITION_DURATION_MS = 2_000;
 
 function getInternalPath(anchor: HTMLAnchorElement): string | null {
   if (
@@ -27,6 +27,7 @@ export function SmartCampusPreloader() {
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [contextLabel, setContextLabel] = useState("Loading Smart Campus...");
+  const [durationMs, setDurationMs] = useState(INITIAL_LOAD_DURATION_MS);
   const [transitionKey, setTransitionKey] = useState(0);
   const currentPathRef = useRef<string | null>(null);
   const pendingPathRef = useRef<string | null>(null);
@@ -53,17 +54,18 @@ export function SmartCampusPreloader() {
   }, [clearTimers]);
 
   const reveal = useCallback(
-    (targetPath: string) => {
+    (targetPath: string, duration: number) => {
       document.documentElement.dataset.preloaderTheme =
         document.documentElement.classList.contains("dark") ? "dark" : "light";
       pendingPathRef.current = targetPath;
       visibleRef.current = true;
       setContextLabel(getPreloaderContextLabel(targetPath));
+      setDurationMs(duration);
       setTransitionKey((current) => current + 1);
       setVisible(true);
       clearTimers();
-      dismissTimerRef.current = window.setTimeout(hide, DISPLAY_DURATION_MS);
-      safetyTimerRef.current = window.setTimeout(hide, SAFETY_DISMISS_MS);
+      dismissTimerRef.current = window.setTimeout(hide, duration);
+      safetyTimerRef.current = window.setTimeout(hide, duration);
     },
     [clearTimers, hide],
   );
@@ -76,7 +78,7 @@ export function SmartCampusPreloader() {
       ) {
         return;
       }
-      reveal(targetPath);
+      reveal(targetPath, ROUTE_TRANSITION_DURATION_MS);
     },
     [reveal],
   );
@@ -86,15 +88,15 @@ export function SmartCampusPreloader() {
 
     if (currentPathRef.current === null) {
       currentPathRef.current = pathname;
-      reveal(pathname);
+      reveal(pathname, INITIAL_LOAD_DURATION_MS);
       return () => clearTimers();
     }
 
     if (pathname !== currentPathRef.current) {
       currentPathRef.current = pathname;
-      reveal(pathname);
+      reveal(pathname, ROUTE_TRANSITION_DURATION_MS);
     } else if (visibleRef.current && dismissTimerRef.current === null) {
-      reveal(pathname);
+      reveal(pathname, INITIAL_LOAD_DURATION_MS);
     }
 
     return () => clearTimers();
@@ -139,6 +141,7 @@ export function SmartCampusPreloader() {
       aria-atomic="true"
       aria-live="polite"
       className={styles.overlay}
+      data-duration={durationMs}
       data-visible={visible}
       key={transitionKey}
     >
