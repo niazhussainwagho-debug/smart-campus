@@ -64,6 +64,9 @@ enum DeadlineType {
 enum NotificationType {
   ANNOUNCEMENT
   APPOINTMENT
+  ACCOUNT
+  ATTENDANCE
+  SCHEDULE
 }
 
 enum AttendanceStatus {

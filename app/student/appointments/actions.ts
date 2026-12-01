@@ -135,16 +135,28 @@ export async function requestAppointmentAction(
   );
 
   try {
-    await prisma.appointment.create({
-      data: {
-        studentId: student.id,
-        teacherId,
-        date,
-        startTime,
-        endTime,
-        status: AppointmentStatus.PENDING,
-        note: note || null,
-      },
+    await prisma.$transaction(async (transaction) => {
+      await transaction.appointment.create({
+        data: {
+          studentId: student.id,
+          teacherId,
+          date,
+          startTime,
+          endTime,
+          status: AppointmentStatus.PENDING,
+          note: note || null,
+        },
+      });
+      await createUserNotification(
+        {
+          userId: teacher.id,
+          title: "New appointment request",
+          message: `${student.name} requested an appointment on ${dateKey} at ${startTimeText}.`,
+          type: NotificationType.APPOINTMENT,
+          link: "/teacher/appointments",
+        },
+        transaction,
+      );
     });
   } catch (error) {
     logDatabaseError("Appointment request", error);
@@ -153,14 +165,6 @@ export async function requestAppointmentAction(
       message: "Failed to send appointment request. Please try again.",
     };
   }
-
-  await createUserNotification({
-    userId: teacher.id,
-    title: "New appointment request",
-    message: `${student.name} requested an appointment on ${dateKey} at ${startTimeText}.`,
-    type: NotificationType.APPOINTMENT,
-    link: "/teacher/appointments",
-  });
 
   revalidatePath("/student/appointments");
   revalidatePath("/teacher/appointments");
@@ -196,29 +200,45 @@ export async function cancelAppointmentAction(
     };
   }
 
-  const result = await prisma.appointment.updateMany({
-    where: {
-      id,
-      studentId: student.id,
-      status: AppointmentStatus.PENDING,
-    },
-    data: { status: AppointmentStatus.REJECTED },
-  });
+  let cancelled = false;
+  try {
+    cancelled = await prisma.$transaction(async (transaction) => {
+      const result = await transaction.appointment.updateMany({
+        where: {
+          id,
+          studentId: student.id,
+          status: AppointmentStatus.PENDING,
+        },
+        data: { status: AppointmentStatus.REJECTED },
+      });
+      if (result.count === 0) return false;
 
-  if (result.count === 0) {
+      await createUserNotification(
+        {
+          userId: appointment.teacherId,
+          title: "Appointment request cancelled",
+          message: `${student.name} cancelled a pending appointment request.`,
+          type: NotificationType.APPOINTMENT,
+          link: "/teacher/appointments",
+        },
+        transaction,
+      );
+      return true;
+    });
+  } catch (error) {
+    logDatabaseError("Appointment cancellation", error);
+    return {
+      ok: false,
+      message: "Failed to cancel the appointment request. Please try again.",
+    };
+  }
+
+  if (!cancelled) {
     return {
       ok: false,
       message: "You can only cancel your own pending appointment requests.",
     };
   }
-
-  await createUserNotification({
-    userId: appointment.teacherId,
-    title: "Appointment request cancelled",
-    message: `${student.name} cancelled a pending appointment request.`,
-    type: NotificationType.APPOINTMENT,
-    link: "/teacher/appointments",
-  });
 
   revalidatePath("/student/appointments");
   revalidatePath("/teacher/appointments");

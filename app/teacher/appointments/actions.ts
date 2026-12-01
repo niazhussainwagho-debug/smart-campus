@@ -152,15 +152,30 @@ export async function approveAppointmentAction(
   }
 
   try {
-    const result = await prisma.appointment.updateMany({
-      where: {
-        id: appointment.id,
-        teacherId: teacher.id,
-        status: AppointmentStatus.PENDING,
-      },
-      data: { status: AppointmentStatus.APPROVED },
+    const updated = await prisma.$transaction(async (transaction) => {
+      const result = await transaction.appointment.updateMany({
+        where: {
+          id: appointment.id,
+          teacherId: teacher.id,
+          status: AppointmentStatus.PENDING,
+        },
+        data: { status: AppointmentStatus.APPROVED },
+      });
+      if (result.count === 0) return false;
+
+      await createUserNotification(
+        {
+          userId: appointment.studentId,
+          title: "Appointment approved",
+          message: "Your appointment request has been approved.",
+          type: NotificationType.APPOINTMENT,
+          link: "/student/appointments",
+        },
+        transaction,
+      );
+      return true;
     });
-    if (result.count === 0) {
+    if (!updated) {
       return {
         ok: false,
         message: "The appointment was already updated by another session. Please refresh.",
@@ -173,14 +188,6 @@ export async function approveAppointmentAction(
       message: "Failed to approve appointment. Please try again.",
     };
   }
-
-  await createUserNotification({
-    userId: appointment.studentId,
-    title: "Appointment approved",
-    message: "Your appointment request has been approved.",
-    type: NotificationType.APPOINTMENT,
-    link: "/student/appointments",
-  });
 
   revalidatePath("/teacher/appointments");
   revalidatePath("/student/appointments");
@@ -212,29 +219,45 @@ export async function rejectAppointmentAction(
     };
   }
 
-  const result = await prisma.appointment.updateMany({
-    where: {
-      id,
-      teacherId: teacher.id,
-      status: AppointmentStatus.PENDING,
-    },
-    data: { status: AppointmentStatus.REJECTED },
-  });
+  let rejected = false;
+  try {
+    rejected = await prisma.$transaction(async (transaction) => {
+      const result = await transaction.appointment.updateMany({
+        where: {
+          id,
+          teacherId: teacher.id,
+          status: AppointmentStatus.PENDING,
+        },
+        data: { status: AppointmentStatus.REJECTED },
+      });
+      if (result.count === 0) return false;
 
-  if (result.count === 0) {
+      await createUserNotification(
+        {
+          userId: appointment.studentId,
+          title: "Appointment declined",
+          message: "Your appointment request was rejected.",
+          type: NotificationType.APPOINTMENT,
+          link: "/student/appointments",
+        },
+        transaction,
+      );
+      return true;
+    });
+  } catch (error) {
+    logDatabaseError("Appointment rejection", error);
+    return {
+      ok: false,
+      message: "Failed to reject the appointment. Please try again.",
+    };
+  }
+
+  if (!rejected) {
     return {
       ok: false,
       message: "Pending request not found or you are not authorized.",
     };
   }
-
-  await createUserNotification({
-    userId: appointment.studentId,
-    title: "Appointment declined",
-    message: "Your appointment request was rejected.",
-    type: NotificationType.APPOINTMENT,
-    link: "/student/appointments",
-  });
 
   revalidatePath("/teacher/appointments");
   revalidatePath("/student/appointments");
@@ -313,26 +336,41 @@ export async function rescheduleAppointmentAction(
   );
 
   try {
-    const result = await prisma.appointment.updateMany({
-      where: {
-        id: appointment.id,
-        teacherId: teacher.id,
-        status: {
-          in: [
-            AppointmentStatus.PENDING,
-            AppointmentStatus.APPROVED,
-            AppointmentStatus.RESCHEDULED,
-          ],
+    const updated = await prisma.$transaction(async (transaction) => {
+      const result = await transaction.appointment.updateMany({
+        where: {
+          id: appointment.id,
+          teacherId: teacher.id,
+          status: {
+            in: [
+              AppointmentStatus.PENDING,
+              AppointmentStatus.APPROVED,
+              AppointmentStatus.RESCHEDULED,
+            ],
+          },
         },
-      },
-      data: {
-        date,
-        startTime,
-        endTime,
-        status: AppointmentStatus.RESCHEDULED,
-      },
+        data: {
+          date,
+          startTime,
+          endTime,
+          status: AppointmentStatus.RESCHEDULED,
+        },
+      });
+      if (result.count === 0) return false;
+
+      await createUserNotification(
+        {
+          userId: appointment.studentId,
+          title: "Appointment rescheduled",
+          message: `Your appointment was rescheduled to ${dateKey} at ${startTimeText}.`,
+          type: NotificationType.APPOINTMENT,
+          link: "/student/appointments",
+        },
+        transaction,
+      );
+      return true;
     });
-    if (result.count === 0) {
+    if (!updated) {
       return {
         ok: false,
         message: "The appointment was already updated by another session. Please refresh.",
@@ -345,14 +383,6 @@ export async function rescheduleAppointmentAction(
       message: "Failed to reschedule appointment. Please try again.",
     };
   }
-
-  await createUserNotification({
-    userId: appointment.studentId,
-    title: "Appointment rescheduled",
-    message: `Your appointment was rescheduled to ${dateKey} at ${startTimeText}.`,
-    type: NotificationType.APPOINTMENT,
-    link: "/student/appointments",
-  });
 
   revalidatePath("/teacher/appointments");
   revalidatePath("/student/appointments");

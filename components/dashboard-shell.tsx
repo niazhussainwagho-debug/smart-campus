@@ -117,11 +117,20 @@ function notificationHref(
   ) {
     return notification.link;
   }
-  return notification.type === NotificationType.ANNOUNCEMENT
-    ? "/announcements"
-    : role === "TEACHER"
-      ? "/teacher/appointments"
-      : "/student/appointments";
+  switch (notification.type) {
+    case NotificationType.ANNOUNCEMENT:
+      return "/announcements";
+    case NotificationType.APPOINTMENT:
+      return role === "TEACHER"
+        ? "/teacher/appointments"
+        : "/student/appointments";
+    case NotificationType.ATTENDANCE:
+      return "/student/attendance";
+    case NotificationType.SCHEDULE:
+      return role === "TEACHER" ? "/teacher/timetable" : "/student/timetable";
+    case NotificationType.ACCOUNT:
+      return role === "ADMIN" ? "/admin/requests" : "/profile";
+  }
 }
 
 function notificationTimestamp(value: string): string {

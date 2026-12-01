@@ -86,7 +86,10 @@ export type DeadlineType = (typeof DeadlineType)[keyof typeof DeadlineType]
 
 export const NotificationType = {
   ANNOUNCEMENT: 'ANNOUNCEMENT',
-  APPOINTMENT: 'APPOINTMENT'
+  APPOINTMENT: 'APPOINTMENT',
+  ACCOUNT: 'ACCOUNT',
+  ATTENDANCE: 'ATTENDANCE',
+  SCHEDULE: 'SCHEDULE'
 } as const
 
 export type NotificationType = (typeof NotificationType)[keyof typeof NotificationType]

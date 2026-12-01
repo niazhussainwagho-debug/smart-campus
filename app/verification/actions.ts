@@ -1,8 +1,14 @@
 "use server";
 
 import { auth } from "@/auth";
-import { UserStatus } from "@/generated/prisma/enums";
+import {
+  AdminStatus,
+  NotificationType,
+  UserRole,
+  UserStatus,
+} from "@/generated/prisma/enums";
 import { revalidatePath } from "next/cache";
+import { createUserNotifications } from "@/lib/notifications";
 import { parseVerificationDocumentFiles } from "@/lib/verification-document-upload";
 import {
   verificationDocumentGroupsByRole,
@@ -26,6 +32,7 @@ export async function submitMissingVerificationDocumentsAction(
     where: { id: session.user.id },
     select: {
       id: true,
+      name: true,
       role: true,
       status: true,
       verificationDocuments: true,
@@ -80,6 +87,34 @@ export async function submitMissingVerificationDocumentsAction(
           userId: account.id,
         })),
       });
+      const admins = await transaction.user.findMany({
+        where: {
+          role: UserRole.ADMIN,
+          status: UserStatus.APPROVED,
+          adminStatus: AdminStatus.APPROVED,
+        },
+        select: { id: true },
+      });
+      await createUserNotifications(
+        [
+          {
+            userId: account.id,
+            title: "Documents submitted for review",
+            message:
+              "Your verification documents were received and are awaiting administrator review.",
+            type: NotificationType.ACCOUNT,
+            link: "/verification",
+          },
+          ...admins.map((admin) => ({
+            userId: admin.id,
+            title: "Verification documents updated",
+            message: `${account.name} submitted additional account verification documents.`,
+            type: NotificationType.ACCOUNT,
+            link: "/admin/requests",
+          })),
+        ],
+        transaction,
+      );
       return true;
     });
 

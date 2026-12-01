@@ -1,0 +1,3 @@
+ALTER TYPE "NotificationType" ADD VALUE 'ACCOUNT';
+ALTER TYPE "NotificationType" ADD VALUE 'ATTENDANCE';
+ALTER TYPE "NotificationType" ADD VALUE 'SCHEDULE';

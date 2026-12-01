@@ -402,6 +402,10 @@ The system shall:
 4. Mark one notification as read.
 5. Mark all notifications as read.
 6. Provide an optional navigation link for a notification.
+7. Notify approved administrators when an account is submitted or its verification documents are updated.
+8. Notify account holders when their verification is approved or rejected; rejected applicants shall also receive an email because they cannot access the dashboard.
+9. Notify affected users when announcements are published, appointments change, attendance is marked or updated, and timetable classes are added, changed, or removed.
+10. Refresh the unread count automatically while a dashboard is open.
 
 ### FR-16 Campus Status
 
@@ -627,6 +631,7 @@ Each functional requirement should be testable through a route, server action, o
 - Invalid time ranges are rejected.
 - Period values outside 1 to 7 are rejected.
 - Editing or deleting a slot updates timetable views.
+- Affected teachers and enrolled students receive notifications when a class is added, changed, or removed.
 
 ### 8.4 Appointments
 
@@ -642,6 +647,7 @@ Each functional requirement should be testable through a route, server action, o
 - Only assigned primary or co-teachers can load and save a class roster.
 - Submitted records must match enrolled students.
 - Present, Late, and Absent values are accepted.
+- A student is notified when attendance is first marked or its status changes.
 - Attendance below 75% produces a student warning.
 
 ### 8.6 Announcements and Notifications

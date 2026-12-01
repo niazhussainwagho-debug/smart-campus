@@ -1,6 +1,7 @@
 "use server";
 
 import {
+  AdminStatus,
   NotificationType,
   UserRole,
   UserStatus,
@@ -93,77 +94,88 @@ export async function createAnnouncementAction(
     }
   }
 
+  const recipientWhere =
+    !department
+      ? {}
+      : semester === null
+        ? { department }
+        : {
+            OR: [
+              { role: UserRole.TEACHER, department },
+              { role: UserRole.STUDENT, department, semester },
+              { role: UserRole.ADMIN, department },
+            ],
+          };
+
+  let recipients: Array<{ id: string; email: string }>;
   try {
-    await prisma.announcement.create({
-      data: {
-        title,
-        message,
-        department: department || null,
-        semester,
-        createdById: user.id,
+    recipients = await prisma.user.findMany({
+      where: {
+        ...recipientWhere,
+        role: { in: [UserRole.STUDENT, UserRole.TEACHER, UserRole.ADMIN] },
+        status: UserStatus.APPROVED,
+        id: { not: user.id },
+        AND: [
+          {
+            OR: [
+              { role: { in: [UserRole.STUDENT, UserRole.TEACHER] } },
+              { role: UserRole.ADMIN, adminStatus: AdminStatus.APPROVED },
+            ],
+          },
+        ],
       },
+      select: { id: true, email: true },
+    });
+
+    await prisma.$transaction(async (transaction) => {
+      await transaction.announcement.create({
+        data: {
+          title,
+          message,
+          department: department || null,
+          semester,
+          createdById: user.id,
+        },
+      });
+      await createUserNotifications(
+        recipients.map((recipient) => ({
+          userId: recipient.id,
+          title,
+          message: message.length > 180 ? `${message.slice(0, 177)}...` : message,
+          type: NotificationType.ANNOUNCEMENT,
+          link: "/announcements",
+        })),
+        transaction,
+      );
     });
   } catch (error) {
-    logDatabaseError("Announcement creation", error);
+    logDatabaseError("Announcement publishing", error);
     return {
       ok: false,
-      message: "Failed to publish announcement. Please try again.",
+      message: "Failed to publish the announcement and notify its audience. Please try again.",
     };
   }
 
   revalidatePath("/announcements");
 
+  let emailResult: number | null = null;
   try {
-    const recipientWhere =
-      !department
-        ? {}
-        : semester === null
-          ? { department }
-          : {
-              OR: [
-                { role: UserRole.TEACHER, department },
-                {
-                  role: UserRole.STUDENT,
-                  department,
-                  semester,
-                },
-              ],
-            };
-    const recipients = await prisma.user.findMany({
-      where: {
-        ...recipientWhere,
-        role: { in: [UserRole.STUDENT, UserRole.TEACHER] },
-        status: UserStatus.APPROVED,
-        id: { not: user.id },
-      },
-      select: { id: true, email: true },
-    });
-    await createUserNotifications(
-      recipients.map((recipient) => ({
-        userId: recipient.id,
-        title,
-        message: message.length > 180 ? `${message.slice(0, 177)}...` : message,
-        type: NotificationType.ANNOUNCEMENT,
-        link: "/announcements",
-      })),
-    );
-    const notifiedCount = await sendCampusBulkEmail(
+    emailResult = await sendCampusBulkEmail(
       recipients.map((recipient) => recipient.email),
       `CAMPUS.OS announcement: ${title}`,
       `${title}\n\n${message}\n\n${department ? `Audience: ${department}${semester ? `, semester ${semester}` : ""}` : "Audience: All campus"}\n\nView the announcement board in CAMPUS.OS.`,
     );
-    return {
-      ok: true,
-      message: `Announcement published and emailed to ${notifiedCount} recipient${notifiedCount === 1 ? "" : "s"}.`,
-    };
   } catch (error) {
     logDatabaseError("Announcement email dispatch", error);
-    return {
-      ok: true,
-      message:
-        "Announcement published, but email notifications could not be sent. Check SMTP configuration and try again.",
-    };
   }
+
+  return {
+    ok: true,
+    message:
+      emailResult === null
+        ? "Announcement published and in-app notifications delivered, but email delivery failed. Check SMTP configuration."
+        : `Announcement published and notifications emailed to ${emailResult} recipient${emailResult === 1 ? "" : "s"}.`,
+  };
 }
 
 export async function deleteAnnouncementAction(

@@ -1,6 +1,11 @@
 "use server";
 
-import { DayOfWeek, UserRole } from "@/generated/prisma/enums";
+import {
+  DayOfWeek,
+  NotificationType,
+  UserRole,
+  UserStatus,
+} from "@/generated/prisma/enums";
 import { Prisma } from "@/generated/prisma/client";
 import { revalidatePath } from "next/cache";
 import {
@@ -8,6 +13,7 @@ import {
   type TimetableSlotForClash,
 } from "@/lib/clash";
 import { requireApprovedAdmin, requireRole } from "@/lib/auth-helpers";
+import { createUserNotifications } from "@/lib/notifications";
 import { prisma } from "@/lib/prisma";
 import type { TimetableActionResult } from "@/lib/timetable-action-result";
 
@@ -210,6 +216,7 @@ export async function saveTimetableSlotAction(
           select: {
             id: true,
             teacherId: true,
+            sectionId: true,
             teachers: { select: { id: true } },
           },
         })
@@ -282,36 +289,94 @@ export async function saveTimetableSlotAction(
   }
 
   try {
-    if (id) {
-      await prisma.timetableSlot.update({
-        where: { id },
-        data: {
-          courseId,
-          sectionId,
-          roomId,
-          teacherId,
-          dayOfWeek,
-          slotNumber,
-          startTime,
-          endTime,
-          teachers: { set: teacherIds.map((id) => ({ id })) },
+    await prisma.$transaction(async (transaction) => {
+      if (id) {
+        await transaction.timetableSlot.update({
+          where: { id },
+          data: {
+            courseId,
+            sectionId,
+            roomId,
+            teacherId,
+            dayOfWeek,
+            slotNumber,
+            startTime,
+            endTime,
+            teachers: { set: teacherIds.map((id) => ({ id })) },
+          },
+        });
+      } else {
+        await transaction.timetableSlot.create({
+          data: {
+            courseId,
+            sectionId,
+            roomId,
+            teacherId,
+            dayOfWeek,
+            slotNumber,
+            startTime,
+            endTime,
+            teachers: { connect: teacherIds.map((id) => ({ id })) },
+          },
+        });
+      }
+
+      const affectedSectionIds = [
+        ...new Set([sectionId, ...(editingSlot ? [editingSlot.sectionId] : [])]),
+      ];
+      const studentEnrollments = await transaction.enrollment.findMany({
+        where: {
+          sectionId: { in: affectedSectionIds },
+          student: {
+            role: UserRole.STUDENT,
+            status: UserStatus.APPROVED,
+          },
         },
+        select: { studentId: true },
       });
-    } else {
-      await prisma.timetableSlot.create({
-        data: {
-          courseId,
-          sectionId,
-          roomId,
-          teacherId,
-          dayOfWeek,
-          slotNumber,
-          startTime,
-          endTime,
-          teachers: { connect: teacherIds.map((id) => ({ id })) },
+      const affectedStudentIds = [
+        ...new Set(studentEnrollments.map(({ studentId }) => studentId)),
+      ];
+      const affectedTeacherIds = [
+        ...new Set([
+          ...teacherIds,
+          ...(editingSlot
+            ? [
+                editingSlot.teacherId,
+                ...editingSlot.teachers.map(({ id }) => id),
+              ]
+            : []),
+        ]),
+      ];
+      const affectedTeachers = await transaction.user.findMany({
+        where: {
+          id: { in: affectedTeacherIds },
+          role: UserRole.TEACHER,
+          status: UserStatus.APPROVED,
         },
+        select: { id: true },
       });
-    }
+
+      await createUserNotifications(
+        [
+          ...affectedStudentIds.map((studentId) => ({
+            userId: studentId,
+            title: id ? "Timetable updated" : "New class on your timetable",
+            message: `Your timetable changed for ${dayOfWeek}, period ${slotNumber} (${startTimeText}-${endTimeText}). Check your schedule for details.`,
+            type: NotificationType.SCHEDULE,
+            link: "/student/timetable",
+          })),
+          ...affectedTeachers.map(({ id: affectedTeacherId }) => ({
+            userId: affectedTeacherId,
+            title: id ? "Timetable updated" : "New class on your timetable",
+            message: `Your timetable changed for ${dayOfWeek}, period ${slotNumber} (${startTimeText}-${endTimeText}). Check your schedule for details.`,
+            type: NotificationType.SCHEDULE,
+            link: "/teacher/timetable",
+          })),
+        ],
+        transaction,
+      );
+    });
   } catch (error) {
     logDatabaseError("Timetable slot save", error);
     return {
@@ -338,7 +403,71 @@ export async function deleteTimetableSlotAction(
   }
 
   try {
-    await prisma.timetableSlot.delete({ where: { id } });
+    const deleted = await prisma.$transaction(async (transaction) => {
+      const slot = await transaction.timetableSlot.findUnique({
+        where: { id },
+        select: {
+          id: true,
+          sectionId: true,
+          teacherId: true,
+          teachers: { select: { id: true } },
+        },
+      });
+      if (!slot) return false;
+
+      const studentEnrollments = await transaction.enrollment.findMany({
+        where: {
+          sectionId: slot.sectionId,
+          student: {
+            role: UserRole.STUDENT,
+            status: UserStatus.APPROVED,
+          },
+        },
+        select: { studentId: true },
+      });
+      const affectedTeachers = await transaction.user.findMany({
+        where: {
+          id: {
+            in: [
+              ...new Set([
+                slot.teacherId,
+                ...slot.teachers.map(({ id: teacherId }) => teacherId),
+              ]),
+            ],
+          },
+          role: UserRole.TEACHER,
+          status: UserStatus.APPROVED,
+        },
+        select: { id: true },
+      });
+
+      await transaction.timetableSlot.delete({ where: { id } });
+      await createUserNotifications(
+        [
+          ...studentEnrollments.map(({ studentId }) => ({
+            userId: studentId,
+            title: "Timetable class removed",
+            message:
+              "A class was removed from your timetable. Check your schedule for the latest changes.",
+            type: NotificationType.SCHEDULE,
+            link: "/student/timetable",
+          })),
+          ...affectedTeachers.map(({ id: teacherId }) => ({
+            userId: teacherId,
+            title: "Timetable class removed",
+            message:
+              "A class was removed from your timetable. Check your schedule for the latest changes.",
+            type: NotificationType.SCHEDULE,
+            link: "/teacher/timetable",
+          })),
+        ],
+        transaction,
+      );
+      return true;
+    });
+    if (!deleted) {
+      return { ok: false, message: "This timetable class has already been deleted." };
+    }
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&

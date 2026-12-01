@@ -2,7 +2,12 @@
 
 import { hash } from "bcryptjs";
 import { Prisma } from "@/generated/prisma/client";
-import { AdminStatus, UserRole, UserStatus } from "@/generated/prisma/enums";
+import {
+  AdminStatus,
+  NotificationType,
+  UserRole,
+  UserStatus,
+} from "@/generated/prisma/enums";
 import {
   createVerificationCode,
   hasTooManyVerificationAttempts,
@@ -14,6 +19,7 @@ import {
 import { sendCampusEmail } from "@/lib/password-reset-email";
 import { isValidNewPassword } from "@/lib/password-reset";
 import { parseVerificationDocumentFiles } from "@/lib/verification-document-upload";
+import { createUserNotifications } from "@/lib/notifications";
 import { prisma } from "@/lib/prisma";
 
 export type RegistrationResult = {
@@ -169,6 +175,34 @@ export async function registerAccountAction(
           userId: user.id,
         })),
       });
+      const admins = await transaction.user.findMany({
+        where: {
+          role: UserRole.ADMIN,
+          status: UserStatus.APPROVED,
+          adminStatus: AdminStatus.APPROVED,
+        },
+        select: { id: true },
+      });
+      await createUserNotifications(
+        [
+          {
+            userId: user.id,
+            title: "Account submitted",
+            message:
+              "Your account is awaiting administrator verification. You will be notified when it is reviewed.",
+            type: NotificationType.ACCOUNT,
+            link: "/verification",
+          },
+          ...admins.map((admin) => ({
+            userId: admin.id,
+            title: "New account awaiting review",
+            message: `A new ${role.toLowerCase()} account for ${department} is waiting for verification.`,
+            type: NotificationType.ACCOUNT,
+            link: "/admin/requests",
+          })),
+        ],
+        transaction,
+      );
     });
   } catch (error) {
     if (isDuplicateEmail(error)) {

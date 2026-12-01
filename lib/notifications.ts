@@ -1,28 +1,22 @@
-import { type NotificationType } from "@/generated/prisma/enums";
+import { Prisma } from "@/generated/prisma/client";
+import type { UserNotificationInput } from "@/lib/notification-content";
 import { prisma } from "@/lib/prisma";
 
-export type UserNotificationInput = {
-  userId: string;
-  title: string;
-  message: string;
-  type: NotificationType;
-  link: string;
-};
+export type { UserNotificationInput } from "@/lib/notification-content";
+
+type NotificationClient = Pick<Prisma.TransactionClient, "notification">;
 
 export async function createUserNotification(
   input: UserNotificationInput,
+  client: NotificationClient = prisma,
 ): Promise<void> {
-  await createUserNotifications([input]);
+  await client.notification.create({ data: input });
 }
 
 export async function createUserNotifications(
   inputs: UserNotificationInput[],
+  client: NotificationClient = prisma,
 ): Promise<void> {
   if (!inputs.length) return;
-  try {
-    await prisma.notification.createMany({ data: inputs });
-  } catch (error) {
-    const detail = error instanceof Error ? error.name : "UnknownError";
-    console.error(`Notification creation failed (${detail}).`);
-  }
+  await client.notification.createMany({ data: inputs });
 }

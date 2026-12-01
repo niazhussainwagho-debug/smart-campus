@@ -1,9 +1,14 @@
 "use server";
 
-import { AttendanceStatus, UserRole } from "@/generated/prisma/enums";
+import {
+  AttendanceStatus,
+  UserRole,
+} from "@/generated/prisma/enums";
 import { Prisma } from "@/generated/prisma/client";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth-helpers";
+import { createUserNotifications } from "@/lib/notifications";
+import { attendanceNotificationInputs } from "@/lib/notification-content";
 import { prisma } from "@/lib/prisma";
 
 export type AttendanceStudentRow = {
@@ -187,29 +192,46 @@ export async function saveAttendanceAction(
       };
     }
 
-    await prisma.$transaction(
-      [...recordMap].map(([studentId, status]) =>
-        prisma.attendance.upsert({
-          where: {
-            studentId_timetableSlotId_date: {
-              studentId,
-              timetableSlotId: slot.id,
-              date,
+    await prisma.$transaction(async (transaction) => {
+      const previous = await transaction.attendance.findMany({
+        where: { timetableSlotId: slot.id, date },
+        select: { studentId: true, status: true },
+      });
+
+      await Promise.all(
+        [...recordMap].map(([studentId, status]) =>
+          transaction.attendance.upsert({
+            where: {
+              studentId_timetableSlotId_date: {
+                studentId,
+                timetableSlotId: slot.id,
+                date,
+              },
             },
-          },
-          create: {
-            studentId,
-            sectionId: slot.sectionId,
-            timetableSlotId: slot.id,
-            courseCode: slot.course.code,
-            date,
-            status,
-            markedBy: teacher.id,
-          },
-          update: { status, markedBy: teacher.id },
-        }),
-      ),
-    );
+            create: {
+              studentId,
+              sectionId: slot.sectionId,
+              timetableSlotId: slot.id,
+              courseCode: slot.course.code,
+              date,
+              status,
+              markedBy: teacher.id,
+            },
+            update: { status, markedBy: teacher.id },
+          }),
+        ),
+      );
+
+      await createUserNotifications(
+        attendanceNotificationInputs(
+          [...recordMap].map(([studentId, status]) => ({ studentId, status })),
+          previous,
+          slot.course.code,
+          dateValue,
+        ),
+        transaction,
+      );
+    });
   } catch (error) {
     logDatabaseError("Attendance save", error);
     return {
