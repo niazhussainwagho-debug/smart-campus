@@ -20,7 +20,6 @@ import {
 } from "@/app/notifications/actions";
 import { LogoutButton } from "@/components/logout-button";
 import { CampusLogoMark } from "@/components/campus-logo-mark";
-import { LiveClassAlert } from "@/components/live-class-alert";
 import { useTheme } from "@/components/theme-provider";
 import styles from "./dashboard-shell.module.css";
 
@@ -358,7 +357,6 @@ export function DashboardShell({
 
   return (
     <DashboardUserImageContext.Provider value={{ setImage }}>
-    <LiveClassAlert role={role} userId={user.id} />
     <div className={styles.shell}>
       <button
         aria-hidden={!mobileMenuOpen}
