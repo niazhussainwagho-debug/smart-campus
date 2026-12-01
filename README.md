@@ -74,6 +74,14 @@ and regenerate the Prisma client with `npm run db:generate` before deploying.
 Admin timetable management requires a program and part when creating a section
 and a period number from 1 to 7 when scheduling a class.
 
+## Global brand preloader
+
+The root layout renders the Smart Campus preloader during the initial page
+load. Internal links show the target page label before navigation; pathname
+changes also cover programmatic navigation and browser back/forward. It fades
+quickly after the route changes, has a timeout fallback, and does not intercept
+clicks or keyboard interaction.
+
 ## Live class alerts
 
 Approved students and teachers get a dashboard banner while one of their

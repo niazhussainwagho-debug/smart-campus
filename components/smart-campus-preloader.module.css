@@ -1,0 +1,117 @@
+.overlay {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  background: color-mix(in srgb, var(--app-background) 94%, transparent);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    visibility 0s linear 180ms;
+  visibility: visible;
+  animation:
+    appear 180ms ease-out both,
+    safetyVisibility 8s linear forwards;
+}
+
+.overlay[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+.brandLoader {
+  position: relative;
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+  border-radius: 50%;
+  animation: appear 180ms ease-out both;
+}
+
+.progressRing {
+  position: absolute;
+  inset: 0;
+  border: 3px solid color-mix(in srgb, var(--app-foreground) 12%, transparent);
+  border-top-color: #22d3ee;
+  border-right-color: #38bdf8;
+  border-radius: 50%;
+  animation: rotate 900ms linear infinite;
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.12);
+}
+
+.logoContainer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 66px;
+  height: 66px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--app-border) 78%, transparent);
+  border-radius: 50%;
+  background: var(--app-card);
+  box-shadow: 0 6px 24px rgba(8, 20, 31, 0.15);
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+.contextLabel {
+  margin: 0;
+  color: var(--app-foreground);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-align: center;
+  animation: appear 180ms ease-out both;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes safetyVisibility {
+  0%,
+  99% {
+    visibility: visible;
+  }
+  100% {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressRing {
+    animation-duration: 2.5s;
+  }
+
+  .brandLoader,
+  .contextLabel {
+    animation-duration: 80ms;
+  }
+
+  .overlay {
+    animation-duration: 80ms, 8s;
+    transition-duration: 80ms, 0s;
+  }
+}
