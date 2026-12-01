@@ -114,16 +114,22 @@
 }
 
 .logoMark {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 0.625rem;
-  background: linear-gradient(135deg, #22d3ee, #0d9488, #3b82f6);
-  color: #050b14;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
   flex-shrink: 0;
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+}
+
+.logoImage {
+  width: 2.35rem;
+  height: 2.35rem;
+  object-fit: contain;
 }
 
 .logoText {

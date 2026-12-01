@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CampusLogoMark } from "@/components/campus-logo-mark";
 import styles from "./landing.module.css";
 
 export const metadata: Metadata = {
@@ -106,11 +107,7 @@ export default function LandingPage() {
         <div className={styles.navInner}>
           <Link href="/landing" className={styles.logo} aria-label="CAMPUS.OS home">
             <span className={styles.logoMark}>
-              <svg width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
-                <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                <polyline points="2 17 12 22 22 17" />
-                <polyline points="2 12 12 17 22 12" />
-              </svg>
+              <CampusLogoMark className={styles.logoImage} size={38} />
             </span>
             <div>
               <span className={styles.logoText}>CAMPUS<span className={styles.logoAccent}>.OS</span></span>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CampusLogoMark } from "@/components/campus-logo-mark";
 import { useMemo, useState } from "react";
 import styles from "./timetable.module.css";
 
@@ -45,7 +46,7 @@ export default function TimetablePreviewPage() {
     <main className={styles.preview}>
       <aside className={styles.sidebar}>
         <Link className={styles.brand} href="/demo">
-          <span className={styles.brandMark}>C</span>
+          <CampusLogoMark className={styles.brandMark} size={36} />
           <span><strong>CAMPUS<span>.OS</span></strong><small>SMART CAMPUS PORTAL</small></span>
         </Link>
         <p className={styles.navLabel}>CAMPUS</p>

@@ -19,6 +19,7 @@ import {
   type DashboardNotification,
 } from "@/app/notifications/actions";
 import { LogoutButton } from "@/components/logout-button";
+import { CampusLogoMark } from "@/components/campus-logo-mark";
 import { useTheme } from "@/components/theme-provider";
 import styles from "./dashboard-shell.module.css";
 
@@ -348,7 +349,7 @@ export function DashboardShell({
       >
         <div className={styles.brandRow}>
           <Link className={styles.brand} href={dashHref} onClick={() => setMobileMenuOpen(false)}>
-            <span className={styles.brandMark}>🎓</span>
+            <CampusLogoMark className={styles.brandMark} size={36} />
             <span><strong>Smart <span>Campus</span></strong><small>{roleMeta.portalName.toUpperCase()}</small></span>
           </Link>
           <button aria-label="Close navigation menu" className={styles.closeMenu} onClick={() => setMobileMenuOpen(false)} type="button">×</button>

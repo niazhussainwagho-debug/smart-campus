@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ResetPasswordForm } from "@/components/reset-password-form";
+import { CampusLogoMark } from "@/components/campus-logo-mark";
 
 export default async function ResetPasswordPage({
   searchParams,
@@ -18,6 +19,7 @@ export default async function ResetPasswordPage({
       <section className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl border border-slate-800 bg-[#111827]/90 p-5 shadow-2xl shadow-cyan-950/20 backdrop-blur-xl sm:rounded-3xl sm:p-8 lg:p-10">
         <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
         <div className="flex items-center gap-2">
+          <CampusLogoMark className="h-9 w-9 object-contain" size={36} />
           <span className="text-sm font-extrabold tracking-wider text-white">
             CAMPUS<span className="text-cyan-400">.OS</span>
           </span>

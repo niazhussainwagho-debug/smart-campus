@@ -26,7 +26,7 @@
   background: linear-gradient(180deg, rgba(9, 31, 45, .98), rgba(7, 23, 35, .98));
 }
 .brand { display: flex; align-items: center; gap: 9px; margin: 0 5px 35px; color: var(--ink); text-decoration: none; }
-.brandMark { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 1px solid #42c5d077; border-radius: 10px; background: linear-gradient(140deg, #1a9ba8, #15566e); box-shadow: 0 0 17px #00b7c233; color: #eaffff; font-size: 18px; font-weight: 850; }
+.brandMark { display: block; width: 36px; height: 36px; flex: 0 0 36px; object-fit: contain; border-radius: 8px; background: #fff; }
 .brand strong { display: block; font-size: 13px; font-weight: 800; letter-spacing: 1px; }
 .brand strong span { color: #50d1d4; }
 .brand small { display: block; margin-top: 3px; color: #78919e; font-size: 6px; font-weight: 700; letter-spacing: 1.2px; }

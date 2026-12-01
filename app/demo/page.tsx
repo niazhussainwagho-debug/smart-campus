@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CampusLogoMark } from "@/components/campus-logo-mark";
 import styles from "./demo.module.css";
 
 export const metadata: Metadata = {
@@ -58,7 +59,7 @@ export default function DemoPage() {
     <main className={styles.preview}>
       <aside className={styles.sidebar}>
         <Link className={styles.brand} href="/demo" aria-label="Campus OS preview home">
-          <span className={styles.brandMark}>C</span>
+          <CampusLogoMark className={styles.brandMark} size={36} />
           <span><strong>CAMPUS<span>.OS</span></strong><small>SMART CAMPUS PORTAL</small></span>
         </Link>
 

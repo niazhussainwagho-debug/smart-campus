@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { auth } from "@/auth";
 import { SignupForm } from "@/components/signup-form";
+import { CampusLogoMark } from "@/components/campus-logo-mark";
 import { getDashboardPath } from "@/lib/roles";
 import { prisma } from "@/lib/prisma";
 
@@ -31,8 +32,8 @@ export default async function SignupPage() {
         <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-900/5 sm:p-9">
           {/* Logo Header */}
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#2563eb] text-2xl text-white shadow-md shadow-blue-500/20">
-              🎓
+            <div className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white p-1 shadow-md shadow-blue-500/10">
+              <CampusLogoMark className="h-full w-full object-contain" size={56} />
             </div>
             <h1 className="mt-3.5 text-2xl font-black tracking-tight text-slate-900">
               Create an Account

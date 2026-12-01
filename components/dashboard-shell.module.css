@@ -86,17 +86,10 @@
 }
 
 .brandMark {
-  display: grid;
   width: 36px;
   height: 36px;
   flex: 0 0 36px;
-  place-items: center;
-  border-radius: 10px;
-  background: #2563eb;
-  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 800;
+  object-fit: contain;
 }
 
 .brand strong {
