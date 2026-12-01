@@ -6,8 +6,8 @@ import { CampusLogoMark } from "@/components/campus-logo-mark";
 import { getPreloaderContextLabel } from "@/lib/preloader-context";
 import styles from "./smart-campus-preloader.module.css";
 
-const DISPLAY_DURATION_MS = 10_000;
-const SAFETY_DISMISS_MS = 10_000;
+const DISPLAY_DURATION_MS = 5_000;
+const SAFETY_DISMISS_MS = 5_000;
 
 function getInternalPath(anchor: HTMLAnchorElement): string | null {
   if (
