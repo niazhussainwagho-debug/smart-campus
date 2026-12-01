@@ -17,6 +17,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Smart Campus Assistant",
   description: "Secure portal for Smart Campus Assistant users.",
+  applicationName: "Smart Campus",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Smart Campus",
+    statusBarStyle: "default",
+  },
 };
 
 export const viewport: Viewport = {

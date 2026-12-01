@@ -4,27 +4,27 @@
   top: max(12px, env(safe-area-inset-top));
   left: 50%;
   display: flex;
-  width: min(680px, calc(100vw - 24px));
+  width: min(720px, calc(100vw - 24px));
   align-items: flex-start;
   gap: 12px;
-  padding: 14px 14px 14px 16px;
+  padding: 14px;
   transform: translateX(-50%);
-  border: 1px solid rgba(125, 211, 252, 0.4);
-  border-radius: 16px;
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  border-radius: 17px;
   background: linear-gradient(120deg, #0b1c2b, #123650);
-  box-shadow: 0 14px 40px rgba(2, 12, 24, 0.35);
+  box-shadow: 0 14px 40px rgba(2, 12, 24, 0.36);
   color: #f0f9ff;
   animation: slideIn 220ms ease-out;
 }
 
-.liveIndicator {
-  width: 10px;
-  height: 10px;
-  flex: 0 0 10px;
-  margin-top: 5px;
-  border-radius: 50%;
-  background: #4ade80;
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14);
+.appIcon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid rgba(186, 230, 253, 0.22);
+  border-radius: 12px;
+  background: #081b2c;
+  object-fit: cover;
 }
 
 .content {
@@ -33,11 +33,11 @@
 }
 
 .eyebrow {
-  margin: 0 0 3px;
+  margin: 0 0 4px;
   color: #7dd3fc;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
 }
 
@@ -51,14 +51,19 @@
 }
 
 .details,
-.teacher {
+.teacher,
+.pushStatus,
+.error {
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
   margin: 4px 0 0;
   color: #c2d7e4;
   font-size: 12px;
   line-height: 1.4;
+  text-overflow: ellipsis;
+}
+
+.details {
+  white-space: nowrap;
 }
 
 .details span {
@@ -67,11 +72,25 @@
   white-space: nowrap;
 }
 
-.teacher {
+.teacher,
+.pushStatus {
   color: #a7c3d3;
 }
 
+.error {
+  color: #fda4af;
+}
+
+.controls {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
 .enableButton,
+.controlButton,
 .dismissButton {
   flex: 0 0 auto;
   border: 1px solid rgba(186, 230, 253, 0.24);
@@ -82,13 +101,21 @@
 }
 
 .enableButton {
-  align-self: center;
+  max-width: 180px;
   padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.controlButton {
+  padding: 7px 9px;
   font-size: 11px;
   font-weight: 700;
 }
 
 .enableButton:hover,
+.controlButton:hover,
 .dismissButton:hover {
   background: rgba(255, 255, 255, 0.16);
 }
@@ -113,8 +140,19 @@
 
 @media (max-width: 560px) {
   .alert {
+    flex-wrap: wrap;
     gap: 9px;
     padding: 12px;
+  }
+
+  .appIcon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .content {
+    flex-basis: calc(100% - 48px);
   }
 
   .content strong {
@@ -122,13 +160,21 @@
   }
 
   .details,
-  .teacher {
+  .teacher,
+  .pushStatus,
+  .error {
     font-size: 11px;
   }
 
+  .controls {
+    width: 100%;
+    justify-content: flex-end;
+    padding-left: 45px;
+  }
+
   .enableButton {
-    max-width: 84px;
-    padding: 7px;
+    max-width: 100%;
+    padding: 7px 9px;
     font-size: 10px;
   }
 }

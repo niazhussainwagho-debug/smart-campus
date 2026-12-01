@@ -383,6 +383,7 @@ export type UserWhereInput = {
   announcementsCreated?: Prisma.AnnouncementListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
   studentAttendance?: Prisma.AttendanceListRelationFilter
   attendanceMarked?: Prisma.AttendanceListRelationFilter
   verificationDocumentFiles?: Prisma.UserVerificationDocumentListRelationFilter
@@ -425,6 +426,7 @@ export type UserOrderByWithRelationInput = {
   announcementsCreated?: Prisma.AnnouncementOrderByRelationAggregateInput
   passwordResetTokens?: Prisma.PasswordResetTokenOrderByRelationAggregateInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  pushSubscriptions?: Prisma.PushSubscriptionOrderByRelationAggregateInput
   studentAttendance?: Prisma.AttendanceOrderByRelationAggregateInput
   attendanceMarked?: Prisma.AttendanceOrderByRelationAggregateInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentOrderByRelationAggregateInput
@@ -470,6 +472,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   announcementsCreated?: Prisma.AnnouncementListRelationFilter
   passwordResetTokens?: Prisma.PasswordResetTokenListRelationFilter
   notifications?: Prisma.NotificationListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
   studentAttendance?: Prisma.AttendanceListRelationFilter
   attendanceMarked?: Prisma.AttendanceListRelationFilter
   verificationDocumentFiles?: Prisma.UserVerificationDocumentListRelationFilter
@@ -576,6 +579,7 @@ export type UserCreateInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -618,6 +622,7 @@ export type UserUncheckedCreateInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -660,6 +665,7 @@ export type UserUpdateInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -702,6 +708,7 @@ export type UserUncheckedUpdateInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -1141,6 +1148,20 @@ export type UserUpdateOneRequiredWithoutNotificationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutNotificationsInput, Prisma.UserUpdateWithoutNotificationsInput>, Prisma.UserUncheckedUpdateWithoutNotificationsInput>
 }
 
+export type UserCreateNestedOneWithoutPushSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPushSubscriptionsInput, Prisma.UserUpdateWithoutPushSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
 export type UserCreateNestedOneWithoutStudentAttendanceInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutStudentAttendanceInput, Prisma.UserUncheckedCreateWithoutStudentAttendanceInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutStudentAttendanceInput
@@ -1206,6 +1227,7 @@ export type UserCreateWithoutVerificationDocumentFilesInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
 }
@@ -1247,6 +1269,7 @@ export type UserUncheckedCreateWithoutVerificationDocumentFilesInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
 }
@@ -1304,6 +1327,7 @@ export type UserUpdateWithoutVerificationDocumentFilesInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
 }
@@ -1345,6 +1369,7 @@ export type UserUncheckedUpdateWithoutVerificationDocumentFilesInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
 }
@@ -1385,6 +1410,7 @@ export type UserCreateWithoutEmailVerificationCodeInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -1426,6 +1452,7 @@ export type UserUncheckedCreateWithoutEmailVerificationCodeInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -1483,6 +1510,7 @@ export type UserUpdateWithoutEmailVerificationCodeInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -1524,6 +1552,7 @@ export type UserUncheckedUpdateWithoutEmailVerificationCodeInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -1565,6 +1594,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -1606,6 +1636,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -1663,6 +1694,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -1704,6 +1736,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -1745,6 +1778,7 @@ export type UserCreateWithoutCoursesInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -1786,6 +1820,7 @@ export type UserUncheckedCreateWithoutCoursesInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -1843,6 +1878,7 @@ export type UserUpdateWithoutCoursesInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -1884,6 +1920,7 @@ export type UserUncheckedUpdateWithoutCoursesInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -1925,6 +1962,7 @@ export type UserCreateWithoutEnrollmentsInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -1966,6 +2004,7 @@ export type UserUncheckedCreateWithoutEnrollmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -2023,6 +2062,7 @@ export type UserUpdateWithoutEnrollmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -2064,6 +2104,7 @@ export type UserUncheckedUpdateWithoutEnrollmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -2105,6 +2146,7 @@ export type UserCreateWithoutTimetableSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -2146,6 +2188,7 @@ export type UserUncheckedCreateWithoutTimetableSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -2192,6 +2235,7 @@ export type UserCreateWithoutCoTeachingSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -2233,6 +2277,7 @@ export type UserUncheckedCreateWithoutCoTeachingSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -2290,6 +2335,7 @@ export type UserUpdateWithoutTimetableSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -2331,6 +2377,7 @@ export type UserUncheckedUpdateWithoutTimetableSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -2419,6 +2466,7 @@ export type UserCreateWithoutAvailabilitySlotsInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -2460,6 +2508,7 @@ export type UserUncheckedCreateWithoutAvailabilitySlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -2517,6 +2566,7 @@ export type UserUpdateWithoutAvailabilitySlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -2558,6 +2608,7 @@ export type UserUncheckedUpdateWithoutAvailabilitySlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -2599,6 +2650,7 @@ export type UserCreateWithoutStudentAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -2640,6 +2692,7 @@ export type UserUncheckedCreateWithoutStudentAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -2686,6 +2739,7 @@ export type UserCreateWithoutTeacherAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -2727,6 +2781,7 @@ export type UserUncheckedCreateWithoutTeacherAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -2784,6 +2839,7 @@ export type UserUpdateWithoutStudentAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -2825,6 +2881,7 @@ export type UserUncheckedUpdateWithoutStudentAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -2877,6 +2934,7 @@ export type UserUpdateWithoutTeacherAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -2918,6 +2976,7 @@ export type UserUncheckedUpdateWithoutTeacherAppointmentsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -2959,6 +3018,7 @@ export type UserCreateWithoutAnnouncementsCreatedInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -3000,6 +3060,7 @@ export type UserUncheckedCreateWithoutAnnouncementsCreatedInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -3057,6 +3118,7 @@ export type UserUpdateWithoutAnnouncementsCreatedInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -3098,6 +3160,7 @@ export type UserUncheckedUpdateWithoutAnnouncementsCreatedInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -3139,6 +3202,7 @@ export type UserCreateWithoutNotificationsInput = {
   enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
@@ -3180,6 +3244,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
@@ -3237,6 +3302,7 @@ export type UserUpdateWithoutNotificationsInput = {
   enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -3278,6 +3344,191 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
+  attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
+  verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  adminStatus?: $Enums.AdminStatus
+  verificationDocuments?: Prisma.UserCreateverificationDocumentsInput | string[]
+  department?: string | null
+  semester?: number | null
+  rollNo?: string | null
+  cnic?: string | null
+  fatherName?: string | null
+  surname?: string | null
+  category?: string | null
+  academicYear?: string | null
+  validUpto?: string | null
+  phone?: string | null
+  bloodGroup?: string | null
+  emergencyContact?: string | null
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  emailVerifiedAt?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  emailVerificationCode?: Prisma.EmailVerificationCodeCreateNestedOneWithoutUserInput
+  courses?: Prisma.CourseCreateNestedManyWithoutTeacherInput
+  timetableSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeacherInput
+  coTeachingSlots?: Prisma.TimetableSlotCreateNestedManyWithoutTeachersInput
+  availabilitySlots?: Prisma.AvailabilitySlotCreateNestedManyWithoutTeacherInput
+  studentAppointments?: Prisma.AppointmentCreateNestedManyWithoutStudentInput
+  teacherAppointments?: Prisma.AppointmentCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.EnrollmentCreateNestedManyWithoutStudentInput
+  announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
+  passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
+  attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
+  verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.UserRole
+  status?: $Enums.UserStatus
+  adminStatus?: $Enums.AdminStatus
+  verificationDocuments?: Prisma.UserCreateverificationDocumentsInput | string[]
+  department?: string | null
+  semester?: number | null
+  rollNo?: string | null
+  cnic?: string | null
+  fatherName?: string | null
+  surname?: string | null
+  category?: string | null
+  academicYear?: string | null
+  validUpto?: string | null
+  phone?: string | null
+  bloodGroup?: string | null
+  emergencyContact?: string | null
+  linkedinUrl?: string | null
+  githubUrl?: string | null
+  emailVerifiedAt?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  emailVerificationCode?: Prisma.EmailVerificationCodeUncheckedCreateNestedOneWithoutUserInput
+  courses?: Prisma.CourseUncheckedCreateNestedManyWithoutTeacherInput
+  timetableSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeacherInput
+  coTeachingSlots?: Prisma.TimetableSlotUncheckedCreateNestedManyWithoutTeachersInput
+  availabilitySlots?: Prisma.AvailabilitySlotUncheckedCreateNestedManyWithoutTeacherInput
+  studentAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutStudentInput
+  teacherAppointments?: Prisma.AppointmentUncheckedCreateNestedManyWithoutTeacherInput
+  enrollments?: Prisma.EnrollmentUncheckedCreateNestedManyWithoutStudentInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
+  attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
+  verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpsertWithoutPushSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  adminStatus?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
+  verificationDocuments?: Prisma.UserUpdateverificationDocumentsInput | string[]
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fatherName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicYear?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  validUpto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerificationCode?: Prisma.EmailVerificationCodeUpdateOneWithoutUserNestedInput
+  courses?: Prisma.CourseUpdateManyWithoutTeacherNestedInput
+  timetableSlots?: Prisma.TimetableSlotUpdateManyWithoutTeacherNestedInput
+  coTeachingSlots?: Prisma.TimetableSlotUpdateManyWithoutTeachersNestedInput
+  availabilitySlots?: Prisma.AvailabilitySlotUpdateManyWithoutTeacherNestedInput
+  studentAppointments?: Prisma.AppointmentUpdateManyWithoutStudentNestedInput
+  teacherAppointments?: Prisma.AppointmentUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.EnrollmentUpdateManyWithoutStudentNestedInput
+  announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
+  attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
+  verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  adminStatus?: Prisma.EnumAdminStatusFieldUpdateOperationsInput | $Enums.AdminStatus
+  verificationDocuments?: Prisma.UserUpdateverificationDocumentsInput | string[]
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  semester?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  rollNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cnic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fatherName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  surname?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  academicYear?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  validUpto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  bloodGroup?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emergencyContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  linkedinUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  githubUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  emailVerificationCode?: Prisma.EmailVerificationCodeUncheckedUpdateOneWithoutUserNestedInput
+  courses?: Prisma.CourseUncheckedUpdateManyWithoutTeacherNestedInput
+  timetableSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeacherNestedInput
+  coTeachingSlots?: Prisma.TimetableSlotUncheckedUpdateManyWithoutTeachersNestedInput
+  availabilitySlots?: Prisma.AvailabilitySlotUncheckedUpdateManyWithoutTeacherNestedInput
+  studentAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutStudentNestedInput
+  teacherAppointments?: Prisma.AppointmentUncheckedUpdateManyWithoutTeacherNestedInput
+  enrollments?: Prisma.EnrollmentUncheckedUpdateManyWithoutStudentNestedInput
+  announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
+  passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -3320,6 +3571,7 @@ export type UserCreateWithoutStudentAttendanceInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   attendanceMarked?: Prisma.AttendanceCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
 }
@@ -3361,6 +3613,7 @@ export type UserUncheckedCreateWithoutStudentAttendanceInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   attendanceMarked?: Prisma.AttendanceUncheckedCreateNestedManyWithoutTeacherInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3407,6 +3660,7 @@ export type UserCreateWithoutAttendanceMarkedInput = {
   announcementsCreated?: Prisma.AnnouncementCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceCreateNestedManyWithoutStudentInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentCreateNestedManyWithoutUserInput
 }
@@ -3448,6 +3702,7 @@ export type UserUncheckedCreateWithoutAttendanceMarkedInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedCreateNestedManyWithoutCreatedByInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   studentAttendance?: Prisma.AttendanceUncheckedCreateNestedManyWithoutStudentInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedCreateNestedManyWithoutUserInput
 }
@@ -3505,6 +3760,7 @@ export type UserUpdateWithoutStudentAttendanceInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
 }
@@ -3546,6 +3802,7 @@ export type UserUncheckedUpdateWithoutStudentAttendanceInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3598,6 +3855,7 @@ export type UserUpdateWithoutAttendanceMarkedInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
 }
@@ -3639,6 +3897,7 @@ export type UserUncheckedUpdateWithoutAttendanceMarkedInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
 }
@@ -3679,6 +3938,7 @@ export type UserUpdateWithoutCoTeachingSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUpdateManyWithoutUserNestedInput
@@ -3720,6 +3980,7 @@ export type UserUncheckedUpdateWithoutCoTeachingSlotsInput = {
   announcementsCreated?: Prisma.AnnouncementUncheckedUpdateManyWithoutCreatedByNestedInput
   passwordResetTokens?: Prisma.PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   studentAttendance?: Prisma.AttendanceUncheckedUpdateManyWithoutStudentNestedInput
   attendanceMarked?: Prisma.AttendanceUncheckedUpdateManyWithoutTeacherNestedInput
   verificationDocumentFiles?: Prisma.UserVerificationDocumentUncheckedUpdateManyWithoutUserNestedInput
@@ -3769,6 +4030,7 @@ export type UserCountOutputType = {
   announcementsCreated: number
   passwordResetTokens: number
   notifications: number
+  pushSubscriptions: number
   studentAttendance: number
   attendanceMarked: number
   verificationDocumentFiles: number
@@ -3785,6 +4047,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   announcementsCreated?: boolean | UserCountOutputTypeCountAnnouncementsCreatedArgs
   passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
   notifications?: boolean | UserCountOutputTypeCountNotificationsArgs
+  pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
   studentAttendance?: boolean | UserCountOutputTypeCountStudentAttendanceArgs
   attendanceMarked?: boolean | UserCountOutputTypeCountAttendanceMarkedArgs
   verificationDocumentFiles?: boolean | UserCountOutputTypeCountVerificationDocumentFilesArgs
@@ -3873,6 +4136,13 @@ export type UserCountOutputTypeCountNotificationsArgs<ExtArgs extends runtime.Ty
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PushSubscriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountStudentAttendanceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AttendanceWhereInput
 }
@@ -3929,6 +4199,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   announcementsCreated?: boolean | Prisma.User$announcementsCreatedArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   studentAttendance?: boolean | Prisma.User$studentAttendanceArgs<ExtArgs>
   attendanceMarked?: boolean | Prisma.User$attendanceMarkedArgs<ExtArgs>
   verificationDocumentFiles?: boolean | Prisma.User$verificationDocumentFilesArgs<ExtArgs>
@@ -4032,6 +4303,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   announcementsCreated?: boolean | Prisma.User$announcementsCreatedArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   studentAttendance?: boolean | Prisma.User$studentAttendanceArgs<ExtArgs>
   attendanceMarked?: boolean | Prisma.User$attendanceMarkedArgs<ExtArgs>
   verificationDocumentFiles?: boolean | Prisma.User$verificationDocumentFilesArgs<ExtArgs>
@@ -4054,6 +4326,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     announcementsCreated: Prisma.$AnnouncementPayload<ExtArgs>[]
     passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
+    pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
     studentAttendance: Prisma.$AttendancePayload<ExtArgs>[]
     attendanceMarked: Prisma.$AttendancePayload<ExtArgs>[]
     verificationDocumentFiles: Prisma.$UserVerificationDocumentPayload<ExtArgs>[]
@@ -4489,6 +4762,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   announcementsCreated<T extends Prisma.User$announcementsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$announcementsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AnnouncementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   passwordResetTokens<T extends Prisma.User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   studentAttendance<T extends Prisma.User$studentAttendanceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$studentAttendanceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   attendanceMarked<T extends Prisma.User$attendanceMarkedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$attendanceMarkedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   verificationDocumentFiles<T extends Prisma.User$verificationDocumentFilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$verificationDocumentFilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserVerificationDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -5195,6 +5469,30 @@ export type User$notificationsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.NotificationScalarFieldEnum | Prisma.NotificationScalarFieldEnum[]
+}
+
+/**
+ * User.pushSubscriptions
+ */
+export type User$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PushSubscription
+   */
+  select?: Prisma.PushSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PushSubscription
+   */
+  omit?: Prisma.PushSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PushSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.PushSubscriptionWhereInput
+  orderBy?: Prisma.PushSubscriptionOrderByWithRelationInput | Prisma.PushSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PushSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PushSubscriptionScalarFieldEnum | Prisma.PushSubscriptionScalarFieldEnum[]
 }
 
 /**

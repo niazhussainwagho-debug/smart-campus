@@ -92,12 +92,54 @@ teachers are matched through primary or co-teacher assignments.
 
 The dashboard checks every 15 seconds and records one in-app schedule
 notification per class session for its approved students and teachers. The
-banner can be dismissed for that class session. If browser notifications are
-available, use **Enable alerts** on the banner to grant permission; system
-notifications are shown while the application page is running, and the browser
-may also show them when the page is in the background. This implementation
-does not provide server-pushed alerts when the browser is closed or the page
-has been suspended by the operating system.
+banner can be dismissed for that class session. Use **Enable Mobile Lock-Screen
+Alerts** to subscribe this device to Web Push; a test notification is sent when
+there is no active class. Active class notifications use the same
+`live-class-<slotId>-<campus-date>` tag, and a scheduled end event closes the
+notification after the class period ends.
+
+### Web Push and PWA setup
+
+The app includes an installable PWA manifest, generated campus icons, a
+service-worker push handler, authenticated subscription management, and the
+secured `GET /api/cron/live-class-push` delivery endpoint. Web Push uses VAPID;
+the private key must remain server-side and must never be committed or pasted
+into chat.
+
+Generate a VAPID key pair locally:
+
+```bash
+npx web-push generate-vapid-keys
+```
+
+Set these variables in the ignored local `.env.local` file and in the Vercel
+project environment settings:
+
+```dotenv
+NEXT_PUBLIC_VAPID_PUBLIC_KEY=<generated-public-key>
+VAPID_PRIVATE_KEY=<generated-private-key>
+VAPID_SUBJECT=mailto:campus-admin@example.com
+CRON_SECRET=<long-random-secret>
+```
+
+Use the same `CRON_SECRET` in the scheduler's `Authorization: Bearer ...`
+header. Schedule `GET /api/cron/live-class-push` every minute so the server can
+send class-start alerts and close cards after class ends even when the app is
+closed. Vercel Hobby does not support minute-level cron jobs; use Vercel Cron
+with a plan that supports per-minute schedules or an external scheduler.
+Having `CRON_SECRET` set does not itself create a schedule: verify that the
+cron job is configured and reaching the endpoint. The app reports when server
+configuration is incomplete, but closed-tab delivery cannot work until both
+VAPID and the recurring scheduler are configured.
+
+For Android testing, configure the production environment and scheduler, deploy
+the app, sign in as an approved student or teacher, install Smart Campus from
+Chrome's menu, and tap **Enable Mobile Lock-Screen Alerts**. Confirm the test
+card appears, then schedule a class for the current campus time and verify the
+card appears with the screen locked or the app closed. Notification persistence
+and lock-screen display are ultimately controlled by the browser and Android
+settings. On iOS, Web Push requires a compatible iOS version and the installed
+Home Screen web app.
 
 Run the clash tests with:
 

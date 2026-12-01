@@ -411,6 +411,8 @@ export const ModelName = {
   Deadline: 'Deadline',
   Announcement: 'Announcement',
   Notification: 'Notification',
+  PushSubscription: 'PushSubscription',
+  LiveClassPushDelivery: 'LiveClassPushDelivery',
   Attendance: 'Attendance'
 } as const
 
@@ -427,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userVerificationDocument" | "emailVerificationCode" | "passwordResetToken" | "course" | "section" | "enrollment" | "room" | "timetableSlot" | "availabilitySlot" | "appointment" | "deadline" | "announcement" | "notification" | "attendance"
+    modelProps: "user" | "userVerificationDocument" | "emailVerificationCode" | "passwordResetToken" | "course" | "section" | "enrollment" | "room" | "timetableSlot" | "availabilitySlot" | "appointment" | "deadline" | "announcement" | "notification" | "pushSubscription" | "liveClassPushDelivery" | "attendance"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1467,6 +1469,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PushSubscription: {
+      payload: Prisma.$PushSubscriptionPayload<ExtArgs>
+      fields: Prisma.PushSubscriptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PushSubscriptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PushSubscriptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        findFirst: {
+          args: Prisma.PushSubscriptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PushSubscriptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        findMany: {
+          args: Prisma.PushSubscriptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        create: {
+          args: Prisma.PushSubscriptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        createMany: {
+          args: Prisma.PushSubscriptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PushSubscriptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        delete: {
+          args: Prisma.PushSubscriptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        update: {
+          args: Prisma.PushSubscriptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.PushSubscriptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PushSubscriptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PushSubscriptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.PushSubscriptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PushSubscriptionPayload>
+        }
+        aggregate: {
+          args: Prisma.PushSubscriptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePushSubscription>
+        }
+        groupBy: {
+          args: Prisma.PushSubscriptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PushSubscriptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PushSubscriptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    LiveClassPushDelivery: {
+      payload: Prisma.$LiveClassPushDeliveryPayload<ExtArgs>
+      fields: Prisma.LiveClassPushDeliveryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LiveClassPushDeliveryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LiveClassPushDeliveryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>
+        }
+        findFirst: {
+          args: Prisma.LiveClassPushDeliveryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LiveClassPushDeliveryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>
+        }
+        findMany: {
+          args: Prisma.LiveClassPushDeliveryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>[]
+        }
+        create: {
+          args: Prisma.LiveClassPushDeliveryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>
+        }
+        createMany: {
+          args: Prisma.LiveClassPushDeliveryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LiveClassPushDeliveryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>[]
+        }
+        delete: {
+          args: Prisma.LiveClassPushDeliveryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>
+        }
+        update: {
+          args: Prisma.LiveClassPushDeliveryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>
+        }
+        deleteMany: {
+          args: Prisma.LiveClassPushDeliveryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LiveClassPushDeliveryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LiveClassPushDeliveryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>[]
+        }
+        upsert: {
+          args: Prisma.LiveClassPushDeliveryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LiveClassPushDeliveryPayload>
+        }
+        aggregate: {
+          args: Prisma.LiveClassPushDeliveryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLiveClassPushDelivery>
+        }
+        groupBy: {
+          args: Prisma.LiveClassPushDeliveryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiveClassPushDeliveryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LiveClassPushDeliveryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LiveClassPushDeliveryCountAggregateOutputType> | number
+        }
+      }
+    }
     Attendance: {
       payload: Prisma.$AttendancePayload<ExtArgs>
       fields: Prisma.AttendanceFieldRefs
@@ -1764,6 +1914,30 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+export const LiveClassPushDeliveryScalarFieldEnum = {
+  id: 'id',
+  pushSubscriptionId: 'pushSubscriptionId',
+  sessionId: 'sessionId',
+  tag: 'tag',
+  createdAt: 'createdAt'
+} as const
+
+export type LiveClassPushDeliveryScalarFieldEnum = (typeof LiveClassPushDeliveryScalarFieldEnum)[keyof typeof LiveClassPushDeliveryScalarFieldEnum]
 
 
 export const AttendanceScalarFieldEnum = {
@@ -2178,6 +2352,8 @@ export type GlobalOmitConfig = {
   deadline?: Prisma.DeadlineOmit
   announcement?: Prisma.AnnouncementOmit
   notification?: Prisma.NotificationOmit
+  pushSubscription?: Prisma.PushSubscriptionOmit
+  liveClassPushDelivery?: Prisma.LiveClassPushDeliveryOmit
   attendance?: Prisma.AttendanceOmit
 }
 

@@ -65,6 +65,8 @@ export const ModelName = {
   Deadline: 'Deadline',
   Announcement: 'Announcement',
   Notification: 'Notification',
+  PushSubscription: 'PushSubscription',
+  LiveClassPushDelivery: 'LiveClassPushDelivery',
   Attendance: 'Attendance'
 } as const
 
@@ -268,6 +270,30 @@ export const NotificationScalarFieldEnum = {
 } as const
 
 export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+export const PushSubscriptionScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  endpoint: 'endpoint',
+  p256dh: 'p256dh',
+  auth: 'auth',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PushSubscriptionScalarFieldEnum = (typeof PushSubscriptionScalarFieldEnum)[keyof typeof PushSubscriptionScalarFieldEnum]
+
+
+export const LiveClassPushDeliveryScalarFieldEnum = {
+  id: 'id',
+  pushSubscriptionId: 'pushSubscriptionId',
+  sessionId: 'sessionId',
+  tag: 'tag',
+  createdAt: 'createdAt'
+} as const
+
+export type LiveClassPushDeliveryScalarFieldEnum = (typeof LiveClassPushDeliveryScalarFieldEnum)[keyof typeof LiveClassPushDeliveryScalarFieldEnum]
 
 
 export const AttendanceScalarFieldEnum = {

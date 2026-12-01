@@ -112,6 +112,7 @@ model User {
   announcementsCreated Announcement[]     @relation("AnnouncementCreator")
   passwordResetTokens PasswordResetToken[]
   notifications        Notification[]
+  pushSubscriptions    PushSubscription[]
   studentAttendance    Attendance[]       @relation("AttendanceStudent")
   attendanceMarked     Attendance[]       @relation("AttendanceMarker")
   verificationDocumentFiles  UserVerificationDocument[]
@@ -293,6 +294,32 @@ model Notification {
   @@unique([userId, dedupeKey])
   @@index([userId, isRead, createdAt])
   @@index([userId, createdAt])
+}
+
+model PushSubscription {
+  id         String                  @id @default(cuid())
+  userId     String
+  endpoint   String                  @unique @db.Text
+  p256dh     String                  @db.Text
+  auth       String                  @db.Text
+  createdAt  DateTime                @default(now())
+  updatedAt  DateTime                @updatedAt
+  user       User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries LiveClassPushDelivery[]
+
+  @@index([userId])
+}
+
+model LiveClassPushDelivery {
+  id                 String           @id @default(cuid())
+  pushSubscriptionId String
+  sessionId          String
+  tag                String
+  createdAt          DateTime         @default(now())
+  pushSubscription   PushSubscription @relation(fields: [pushSubscriptionId], references: [id], onDelete: Cascade)
+
+  @@unique([pushSubscriptionId, sessionId])
+  @@index([sessionId])
 }
 
 model Attendance {
