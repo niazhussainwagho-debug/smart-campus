@@ -6,10 +6,8 @@ import { CampusLogoMark } from "@/components/campus-logo-mark";
 import { getPreloaderContextLabel } from "@/lib/preloader-context";
 import styles from "./smart-campus-preloader.module.css";
 
-const INITIAL_DISMISS_MS = 650;
-const NAVIGATION_DISMISS_MS = 2_500;
-const ROUTE_CHANGE_DISMISS_MS = 380;
-const SAFETY_DISMISS_MS = 8_000;
+const DISPLAY_DURATION_MS = 10_000;
+const SAFETY_DISMISS_MS = 10_000;
 
 function getInternalPath(anchor: HTMLAnchorElement): string | null {
   if (
@@ -55,14 +53,16 @@ export function SmartCampusPreloader() {
   }, [clearTimers]);
 
   const reveal = useCallback(
-    (targetPath: string, dismissAfter: number) => {
+    (targetPath: string) => {
+      document.documentElement.dataset.preloaderTheme =
+        document.documentElement.classList.contains("dark") ? "dark" : "light";
       pendingPathRef.current = targetPath;
       visibleRef.current = true;
       setContextLabel(getPreloaderContextLabel(targetPath));
       setTransitionKey((current) => current + 1);
       setVisible(true);
       clearTimers();
-      dismissTimerRef.current = window.setTimeout(hide, dismissAfter);
+      dismissTimerRef.current = window.setTimeout(hide, DISPLAY_DURATION_MS);
       safetyTimerRef.current = window.setTimeout(hide, SAFETY_DISMISS_MS);
     },
     [clearTimers, hide],
@@ -76,7 +76,7 @@ export function SmartCampusPreloader() {
       ) {
         return;
       }
-      reveal(targetPath, NAVIGATION_DISMISS_MS);
+      reveal(targetPath);
     },
     [reveal],
   );
@@ -86,15 +86,15 @@ export function SmartCampusPreloader() {
 
     if (currentPathRef.current === null) {
       currentPathRef.current = pathname;
-      reveal(pathname, INITIAL_DISMISS_MS);
+      reveal(pathname);
       return () => clearTimers();
     }
 
     if (pathname !== currentPathRef.current) {
       currentPathRef.current = pathname;
-      reveal(pathname, ROUTE_CHANGE_DISMISS_MS);
+      reveal(pathname);
     } else if (visibleRef.current && dismissTimerRef.current === null) {
-      reveal(pathname, INITIAL_DISMISS_MS);
+      reveal(pathname);
     }
 
     return () => clearTimers();
@@ -143,7 +143,14 @@ export function SmartCampusPreloader() {
       key={transitionKey}
     >
       <div aria-hidden="true" className={styles.brandLoader}>
-        <span className={styles.progressRing} />
+        <svg
+          aria-hidden="true"
+          className={styles.progressRing}
+          viewBox="0 0 100 100"
+        >
+          <circle className={styles.progressTrack} cx="50" cy="50" r="46" />
+          <circle className={styles.progressArc} cx="50" cy="50" r="46" />
+        </svg>
         <span className={styles.logoContainer}>
           <CampusLogoMark className={styles.logo} size={46} />
         </span>
