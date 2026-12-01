@@ -74,6 +74,23 @@ and regenerate the Prisma client with `npm run db:generate` before deploying.
 Admin timetable management requires a program and part when creating a section
 and a period number from 1 to 7 when scheduling a class.
 
+## Live class alerts
+
+Approved students and teachers get a dashboard banner while one of their
+scheduled classes is in progress. Matching uses the campus timezone
+(`Asia/Karachi`) and the half-open class interval: the start time is included
+and the end time is not. Students are matched through their section enrollment;
+teachers are matched through primary or co-teacher assignments.
+
+The dashboard checks every 15 seconds and records one in-app schedule
+notification per class session for its approved students and teachers. The
+banner can be dismissed for that class session. If browser notifications are
+available, use **Enable alerts** on the banner to grant permission; system
+notifications are shown while the application page is running, and the browser
+may also show them when the page is in the background. This implementation
+does not provide server-pushed alerts when the browser is closed or the page
+has been suspended by the operating system.
+
 Run the clash tests with:
 
 ```bash

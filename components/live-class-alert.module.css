@@ -1,0 +1,140 @@
+.alert {
+  position: fixed;
+  z-index: 150;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  display: flex;
+  width: min(680px, calc(100vw - 24px));
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  transform: translateX(-50%);
+  border: 1px solid rgba(125, 211, 252, 0.4);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #0b1c2b, #123650);
+  box-shadow: 0 14px 40px rgba(2, 12, 24, 0.35);
+  color: #f0f9ff;
+  animation: slideIn 220ms ease-out;
+}
+
+.liveIndicator {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14);
+}
+
+.content {
+  min-width: 0;
+  flex: 1;
+}
+
+.eyebrow {
+  margin: 0 0 3px;
+  color: #7dd3fc;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.content strong {
+  display: block;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+}
+
+.details,
+.teacher {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 4px 0 0;
+  color: #c2d7e4;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.details span {
+  margin-left: 8px;
+  color: #fef08a;
+  white-space: nowrap;
+}
+
+.teacher {
+  color: #a7c3d3;
+}
+
+.enableButton,
+.dismissButton {
+  flex: 0 0 auto;
+  border: 1px solid rgba(186, 230, 253, 0.24);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f0f9ff;
+  cursor: pointer;
+}
+
+.enableButton {
+  align-self: center;
+  padding: 8px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.enableButton:hover,
+.dismissButton:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.dismissButton {
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 560px) {
+  .alert {
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .content strong {
+    font-size: 13px;
+  }
+
+  .details,
+  .teacher {
+    font-size: 11px;
+  }
+
+  .enableButton {
+    max-width: 84px;
+    padding: 7px;
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alert {
+    animation: none;
+  }
+}

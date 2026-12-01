@@ -1759,6 +1759,7 @@ export const NotificationScalarFieldEnum = {
   type: 'type',
   isRead: 'isRead',
   link: 'link',
+  dedupeKey: 'dedupeKey',
   createdAt: 'createdAt'
 } as const
 

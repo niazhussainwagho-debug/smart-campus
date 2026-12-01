@@ -16,7 +16,11 @@ export async function createUserNotification(
 export async function createUserNotifications(
   inputs: UserNotificationInput[],
   client: NotificationClient = prisma,
+  options: { skipDuplicates?: boolean } = {},
 ): Promise<void> {
   if (!inputs.length) return;
-  await client.notification.createMany({ data: inputs });
+  await client.notification.createMany({
+    data: inputs,
+    skipDuplicates: options.skipDuplicates ?? false,
+  });
 }

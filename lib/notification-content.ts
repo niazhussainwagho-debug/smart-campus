@@ -10,6 +10,7 @@ export type UserNotificationInput = {
   message: string;
   type: NotificationTypeValue;
   link: string | null;
+  dedupeKey?: string | null;
 };
 
 export function attendanceNotificationInputs(
