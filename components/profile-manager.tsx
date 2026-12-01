@@ -100,6 +100,10 @@ export function ProfileManager({
     surname && !name.trim().toLowerCase().endsWith(surname.toLowerCase())
       ? `${name} ${surname}`
       : name;
+  const profileAvatarClass =
+    profile.role === "TEACHER"
+      ? "bg-gradient-to-br from-cyan-600 to-cyan-800 text-white"
+      : "bg-gradient-to-br from-blue-600 to-blue-800 text-white";
 
   useEffect(() => {
     return () => {
@@ -207,7 +211,7 @@ export function ProfileManager({
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   alt={`Photo of ${studentName || "student"}`}
-                  className="idCardPhoto shrink-0 rounded border border-slate-300 object-cover shadow-sm"
+                  className="idCardPhoto shrink-0 rounded border border-slate-300 object-cover object-center shadow-sm"
                   src={avatarPreview}
                 />
               ) : (
@@ -461,24 +465,29 @@ export function ProfileManager({
           ) : null}
         </div>
         <div className="flex min-w-0 flex-col items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/40 p-5 sm:col-span-2 sm:flex-row">
-          {avatarPreview ? (
-            // Uploaded images are validated as raster images before persistence.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              alt="Profile avatar preview"
-              className="h-20 w-20 rounded-full border border-cyan-500/30 object-cover"
-              src={avatarPreview}
-            />
-          ) : (
-            <span className="grid h-20 w-20 place-items-center rounded-full border border-cyan-500/30 bg-cyan-500/10 text-2xl font-bold text-cyan-300">
-              {name
+          <span
+            className={`grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full border-2 border-white/80 text-2xl font-bold shadow-lg ring-1 ring-white/20 ${profileAvatarClass}`}
+          >
+            {avatarPreview ? (
+              // Uploaded images are normalized before they are persisted.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                alt="Profile avatar preview"
+                className="h-full w-full object-cover object-center"
+                onError={() => setAvatarPreview(null)}
+                src={avatarPreview}
+              />
+            ) : (
+              name
+                .trim()
                 .split(/\s+/)
+                .filter(Boolean)
                 .map((part) => part[0])
                 .join("")
                 .slice(0, 2)
-                .toUpperCase()}
-            </span>
-          )}
+                .toUpperCase() || "U"
+            )}
+          </span>
           <div className="min-w-0 flex-1 text-center sm:text-left">
             <p className="font-semibold text-white">Profile picture</p>
             <p className="mt-1 text-xs text-slate-400">
@@ -496,7 +505,7 @@ export function ProfileManager({
                   type="file"
                 />
               </label>
-              {avatarPreview && (
+              {(avatarPreview || profile.image) && (
                 <button
                   className="rounded-lg border border-rose-500/30 px-3 py-2 text-xs font-semibold text-rose-300"
                   onClick={() => {

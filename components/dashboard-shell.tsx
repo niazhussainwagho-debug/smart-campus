@@ -328,8 +328,22 @@ export function DashboardShell({
         }]
       : []),
   ];
-  const initials = (user.name ?? "U").split(" ").map((word) => word[0]).join("").slice(0, 2).toUpperCase();
+  const initials =
+    (user.name ?? "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((word) => word[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase() || "U";
   const filteredNavItems = navItems.filter((item) => item.label.toLowerCase().includes(searchQuery.trim().toLowerCase()));
+  const profileRoleClass =
+    role === "ADMIN"
+      ? styles.profileAdmin
+      : role === "TEACHER"
+        ? styles.profileTeacher
+        : styles.profileStudent;
 
   return (
     <DashboardUserImageContext.Provider value={{ setImage }}>
@@ -383,17 +397,22 @@ export function DashboardShell({
           <div className={styles.sidebarNote}><span>✦</span><strong>Campus, connected</strong><small>Your classes and campus services, all in one place.</small></div>
           <div className={styles.sidebarUser}>
             <Link
-              className={styles.sidebarProfileLink}
+              className={`${styles.sidebarProfileLink} ${profileRoleClass}`}
               href="/profile"
               onClick={() => setMobileMenuOpen(false)}
               prefetch={true}
+              data-profile-role={role.toLowerCase()}
             >
-              <span className={styles.avatar}>
+              <span className={`${styles.avatar} ${profileRoleClass}`}>
                 {image ? (
                   // Images are validated as raster files before they are persisted.
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img alt="" src={image} />
-                ) : initials}
+                  <img
+                    alt={`${user.name ?? "Campus user"} profile`}
+                    onError={() => setImage(null)}
+                    src={image}
+                  />
+                ) : <span className={styles.avatarInitials}>{initials}</span>}
                 <i />
               </span>
               <span className={styles.userMeta}><strong>{user.name ?? "Campus User"}</strong><small>{roleMeta.portalName}</small></span>
@@ -508,16 +527,26 @@ export function DashboardShell({
                 </div>
               )}
             </div>
-            <div className={styles.headerUser}>
-              <span className={styles.avatar}>
+            <Link
+              aria-label={`Open ${user.name ?? "campus"} profile`}
+              className={`${styles.headerUser} ${profileRoleClass}`}
+              href="/profile"
+              prefetch={true}
+              data-profile-role={role.toLowerCase()}
+            >
+              <span className={`${styles.avatar} ${profileRoleClass}`}>
                 {image ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img alt="" src={image} />
-                ) : initials}
+                  <img
+                    alt={`${user.name ?? "Campus user"} profile`}
+                    onError={() => setImage(null)}
+                    src={image}
+                  />
+                ) : <span className={styles.avatarInitials}>{initials}</span>}
                 <i />
               </span>
               <span className={styles.headerUserMeta}><strong>{user.name ?? "Campus User"}</strong><small>{roleMeta.portalName}</small></span>
-            </div>
+            </Link>
           </div>
         </header>
 

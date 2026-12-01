@@ -5,6 +5,7 @@ import { UserRole } from "@/generated/prisma/enums";
 import { revalidatePath } from "next/cache";
 import { requireRole } from "@/lib/auth-helpers";
 import { isValidNewPassword } from "@/lib/password-reset";
+import { normalizeProfileImage } from "@/lib/profile-image";
 import { prisma } from "@/lib/prisma";
 
 export type ProfileActionResult = {
@@ -203,7 +204,17 @@ export async function updateProfileAction(
         message: "Choose a valid PNG, JPEG, or WebP image.",
       };
     }
-    image = `data:${mimeType};base64,${Buffer.from(bytes).toString("base64")}`;
+    try {
+      const normalizedImage = await normalizeProfileImage(bytes);
+      image = `data:image/jpeg;base64,${normalizedImage.toString("base64")}`;
+    } catch (error) {
+      const detail = error instanceof Error ? error.name : "UnknownError";
+      console.error(`Profile image normalization failed (${detail}).`);
+      return {
+        ok: false,
+        message: "Could not read this image. Please try a different PNG, JPEG, or WebP file.",
+      };
+    }
   } else if (avatarValue && !(avatarValue instanceof File)) {
     return { ok: false, message: "Choose a valid image file." };
   }
