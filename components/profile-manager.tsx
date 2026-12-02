@@ -15,6 +15,7 @@ import {
   updateProfileAction,
   type ProfileActionResult,
 } from "@/app/profile/actions";
+import { timetablePrograms } from "@/lib/timetable-options";
 
 type ProfileData = {
   id: string;
@@ -87,6 +88,19 @@ export function ProfileManager({
         .map((target) => target.semester),
     ),
   ].sort((first, second) => first - second);
+  const departmentName =
+    timetablePrograms.find((program) => program.value === department)?.label ??
+    department;
+  const programTitle = departmentName
+    ? `BS (${departmentName.toUpperCase()})`
+    : "Program not provided";
+  const semesterNumber = Number(semester);
+  const yearLabels = ["FIRST YEAR", "SECOND YEAR", "THIRD YEAR", "FOURTH YEAR"];
+  const studyYear =
+    Number.isInteger(semesterNumber) && semesterNumber > 0
+      ? yearLabels[Math.ceil(semesterNumber / 2) - 1]
+      : null;
+  const academicYearLine = `${studyYear ? `${studyYear} - ` : ""}ACADEMIC YEAR ${academicYear || "NOT PROVIDED"}`;
   const formattedCnic =
     cnic.length === 13
       ? `${cnic.slice(0, 5)}-${cnic.slice(5, 12)}-${cnic.slice(12)}`
@@ -268,7 +282,7 @@ export function ProfileManager({
                     Department
                   </p>
                   <p className="idCardValue truncate font-semibold">
-                    {department || "Not provided"}
+                    {departmentName || "Not provided"}
                   </p>
                 </div>
               </div>
@@ -276,17 +290,12 @@ export function ProfileManager({
                 ID # {profile.id.slice(-6).toUpperCase()}
               </p>
             </div>
-            <footer className="idCardFrontFooter flex shrink-0 items-center justify-between gap-3 bg-[#087fbd] font-extrabold uppercase text-white">
-              <div className="min-w-0">
-                <p className="idCardLabel font-bold tracking-wider text-amber-300">
-                  Academic Year
-                </p>
-                <p className="idCardAcademicYear truncate tracking-wide">
-                  {academicYear || "Not provided"}
-                </p>
-              </div>
-              <p className="idCardCategory shrink-0 border-l border-white/40 pl-3 text-right">
-                {category || "Not provided"}
+            <footer className="idCardFrontFooter flex shrink-0 flex-col items-center justify-center gap-[3%] bg-[#087fbd] text-center font-extrabold uppercase text-white">
+              <p className="idCardProgramTitle truncate">
+                {programTitle}
+              </p>
+              <p className="idCardAcademicYear truncate tracking-wide">
+                {academicYearLine}
               </p>
             </footer>
           </article>
@@ -298,7 +307,7 @@ export function ProfileManager({
           >
             <header className="idCardBackHeader relative flex shrink-0 items-center justify-center bg-[#087fbd] text-center text-white">
               <h2 className="idCardBackTitle max-w-[75%] font-black uppercase leading-tight tracking-wide">
-                Department of {department || "University"}
+                Department of {departmentName || "University"}
               </h2>
               <div className="idCardQr absolute right-[2%] top-[8%] rounded bg-white p-[1%]">
                 <QRCodeSVG

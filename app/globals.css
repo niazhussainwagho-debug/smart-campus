@@ -469,7 +469,7 @@ html.light .campusIdCardActions > button:first-child:hover {
 
 .idCardValue {
   font-size: clamp(8px, 1.1vw, 12px);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
 }
 
@@ -479,14 +479,18 @@ html.light .campusIdCardActions > button:first-child:hover {
   border-top: 3px solid #f39800;
 }
 
-.idCardAcademicYear {
-  font-size: clamp(10px, 1.5vw, 16px);
+.idCardProgramTitle {
+  max-width: 100%;
+  font-size: clamp(10px, 1.65vw, 17px);
   font-weight: 900;
+  line-height: 1.15;
 }
 
-.idCardCategory {
-  font-size: clamp(7px, 0.95vw, 10px);
-  font-weight: 800;
+.idCardAcademicYear {
+  max-width: 100%;
+  font-size: clamp(8px, 1.2vw, 12px);
+  font-weight: 900;
+  line-height: 1.15;
 }
 
 .idCardBackHeader {
