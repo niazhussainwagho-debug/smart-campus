@@ -87,11 +87,6 @@ export function ProfileManager({
         .map((target) => target.semester),
     ),
   ].sort((first, second) => first - second);
-  const cardNumber = (rollNo || profile.id)
-    .replace(/[^a-z0-9]/gi, "")
-    .slice(-14)
-    .padStart(14, "0")
-    .toUpperCase();
   const formattedCnic =
     cnic.length === 13
       ? `${cnic.slice(0, 5)}-${cnic.slice(5, 12)}-${cnic.slice(12)}`
@@ -326,7 +321,7 @@ export function ProfileManager({
                 />
               </div>
               <div className="idCardBackDetails relative z-10 col-span-2 grid grid-cols-2">
-                <div className="min-w-0">
+                <div className="idCardBackFatherName min-w-0">
                   <p className="idCardLabel font-bold tracking-wider text-sky-800">
                     Father&apos;s Name
                   </p>
@@ -334,7 +329,7 @@ export function ProfileManager({
                     {fatherName || "Not provided"}
                   </p>
                 </div>
-                <div className="min-w-0 pr-[20%]">
+                <div className="idCardBackCategory min-w-0 pr-[20%]">
                   <p className="idCardLabel font-bold tracking-wider text-sky-800">
                     Category
                   </p>
@@ -342,7 +337,7 @@ export function ProfileManager({
                     {category || "Not provided"}
                   </p>
                 </div>
-                <div className="min-w-0">
+                <div className="idCardBackSurname min-w-0">
                   <p className="idCardLabel font-bold tracking-wider text-sky-800">
                     Surname
                   </p>
@@ -350,23 +345,7 @@ export function ProfileManager({
                     {surname || "Not provided"}
                   </p>
                 </div>
-                <div className="min-w-0">
-                  <p className="idCardLabel font-bold tracking-wider text-sky-800">
-                    CNIC
-                  </p>
-                  <p className="idCardBackValue truncate font-bold">
-                    {formattedCnic}
-                  </p>
-                </div>
-                <div className="min-w-0">
-                  <p className="idCardLabel font-bold tracking-wider text-sky-800">
-                    Emergency Contact
-                  </p>
-                  <p className="idCardBackValue truncate font-bold italic">
-                    {profile.emergencyContact || "Not provided"}
-                  </p>
-                </div>
-                <div className="min-w-0">
+                <div className="idCardBackBloodGroup min-w-0">
                   <p className="idCardLabel font-bold tracking-wider text-sky-800">
                     Blood Group
                   </p>
@@ -374,9 +353,17 @@ export function ProfileManager({
                     {bloodGroup || "Not provided"}
                   </p>
                 </div>
-                <div className="col-span-2 min-w-0">
+                <div className="idCardBackEmergencyContact min-w-0">
                   <p className="idCardLabel font-bold tracking-wider text-sky-800">
-                    Campus Address
+                    Emergency Contact
+                  </p>
+                  <p className="idCardBackValue truncate font-bold italic">
+                    {profile.emergencyContact || "Not provided"}
+                  </p>
+                </div>
+                <div className="idCardBackAddress col-span-2 min-w-0">
+                  <p className="idCardLabel font-bold tracking-wider text-sky-800">
+                    Address
                   </p>
                   <p className="idCardBackValue truncate font-bold uppercase italic">
                     Allama I.I. Kazi Campus, Jamshoro, Sindh, Pakistan
@@ -384,15 +371,24 @@ export function ProfileManager({
                 </div>
               </div>
             </div>
-            <footer className="idCardBackFooter flex shrink-0 items-center justify-center gap-[1%] border-t-[3px] border-[#f39800] bg-[#087fbd] px-[2%]">
-              {Array.from(cardNumber, (character, index) => (
-                <span
-                  className="idCardSerialCell grid min-w-0 flex-1 place-items-center bg-white font-extrabold text-rose-600"
-                  key={`${character}-${index}`}
-                >
-                  {character}
+            <footer
+              aria-label={`CNIC: ${formattedCnic}`}
+              className="idCardBackFooter flex shrink-0 items-center justify-center gap-[1%] border-t-[3px] border-[#f39800] bg-[#087fbd] px-[2%]"
+            >
+              {formattedCnic === "Not provided" ? (
+                <span className="idCardBackValue font-bold text-white">
+                  CNIC not provided
                 </span>
-              ))}
+              ) : (
+                Array.from(formattedCnic, (character, index) => (
+                  <span
+                    className="idCardSerialCell grid min-w-0 flex-1 place-items-center bg-white font-extrabold text-rose-600"
+                    key={`${character}-${index}`}
+                  >
+                    {character}
+                  </span>
+                ))
+              )}
             </footer>
           </article>
         </div>

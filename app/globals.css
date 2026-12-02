@@ -521,6 +521,35 @@ html.light .campusIdCardActions > button:first-child:hover {
   align-content: center;
 }
 
+.idCardBackFatherName {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.idCardBackCategory {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.idCardBackSurname {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.idCardBackBloodGroup {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.idCardBackEmergencyContact {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.idCardBackAddress {
+  grid-row: 4;
+}
+
 .idCardBackValue {
   font-size: clamp(9px, 1.4vw, 14px);
   font-weight: 800;
